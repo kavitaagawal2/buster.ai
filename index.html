@@ -1,0 +1,306 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Buster.ai - Clinical Ingredient Analysis</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface": "#f9f9f9",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-background": "#1a1c1c",
+                        "surface-container-low": "#f3f3f3",
+                        "on-surface": "#1a1c1c",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "inverse-surface": "#2f3131",
+                        "background": "#f9f9f9",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-surface-variant": "#4c4546",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "surface-dim": "#dadada",
+                        "on-tertiary-container": "#848484",
+                        "surface-container": "#eeeeee",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-container": "#848484",
+                        "tertiary-fixed": "#e4e2e2",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#5e5e5e",
+                        "outline-variant": "#cfc4c5",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e8e8e8",
+                        "primary-container": "#1b1b1b",
+                        "primary": "#000000",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "outline": "#7e7576",
+                        "on-secondary-container": "#616363",
+                        "secondary": "#5d5f5f",
+                        "surface-container-highest": "#e2e2e2",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "tertiary": "#000000",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-bright": "#f9f9f9",
+                        "inverse-primary": "#c6c6c6",
+                        "tertiary-container": "#1b1c1c",
+                        "on-primary-fixed-variant": "#474747",
+                        "secondary-container": "#dfe0e0",
+                        "secondary-fixed": "#e2e2e2",
+                        "primary-fixed": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0rem",
+                        "lg": "0rem",
+                        "xl": "0rem",
+                        "full": "0rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "4px",
+                        "stack-md": "16px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1200px",
+                        "base": "8px",
+                        "margin-desktop": "40px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-mono": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "button-text": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-mono": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "button-text": ["14px", { "lineHeight": "1.0", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .clinical-border {
+                @apply border border-surface-variant hover:border-primary transition-colors duration-200;
+            }
+            .clinical-card {
+                @apply bg-surface border border-surface-variant hover:border-[2px] hover:border-primary transition-all duration-75;
+                /* Adjust padding slightly on hover if needed to prevent jitter, but keeping it simple for strict design */
+            }
+        }
+    </style>
+</head>
+<body class="bg-surface text-primary font-body-md antialiased selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="w-full top-0 sticky bg-surface dark:bg-background border-b border-primary dark:border-on-surface-variant max-w-container-max mx-auto px-margin-desktop flex justify-between items-center h-20 z-50">
+<a href="index.html" class="font-display-lg text-headline-md font-black tracking-tighter text-primary dark:text-on-background uppercase hover:opacity-80 transition-opacity">
+            Buster.ai
+        </a>
+<div class="hidden md:flex items-center gap-gutter">
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-background font-button-text text-button-text uppercase tracking-wider transition-colors duration-200" href="#features">
+                Features
+            </a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-background font-button-text text-button-text uppercase tracking-wider transition-colors duration-200" href="pricing.html">
+                Pricing
+            </a>
+</div>
+<button class="bg-primary text-on-primary font-button-text text-button-text uppercase tracking-wider px-6 py-3 hover:bg-primary hover:text-on-primary transition-colors duration-200 active:scale-95 transition-transform hidden sm:block">
+            Bust Your First Label
+        </button>
+<!-- Mobile Menu Icon -->
+<button class="sm:hidden text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="menu">menu</span>
+</button>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg md:py-[80px]">
+<!-- Hero Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center mb-[120px]">
+<div class="lg:col-span-6 flex flex-col gap-stack-md">
+<div class="inline-flex items-center gap-2 border border-primary px-3 py-1 self-start">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+<span class="font-label-mono text-label-mono uppercase tracking-widest">THREAT DETECTION: LIVE</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary uppercase">
+                    We Read Ingredient Labels So You Don't Get Poisoned Slowly
+                </h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-[90%] border-l-2 border-primary pl-4">
+                    Upload a photo of any Food/Makeup/Cosmetic label. Buster.ai decodes every chemical, rates the real danger, and tells you what companies 'don't want printed in bold.'
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 mt-4">
+<button class="bg-primary text-on-primary border border-primary font-button-text text-button-text uppercase tracking-wider px-8 py-4 hover:bg-inverse-surface transition-colors duration-200 w-full sm:w-auto text-center"><span style="letter-spacing: 0.7px;">Bust Your First Label — Free</span></button>
+<button class="bg-surface text-primary border border-primary font-button-text text-button-text uppercase tracking-wider px-8 py-4 hover:bg-surface-variant transition-colors duration-200 w-full sm:w-auto text-center flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+                        View Demo
+                    </button>
+</div>
+</div>
+<div class="lg:col-span-6 mt-stack-lg lg:mt-0 relative group">
+<!-- Decorative clinical grid background -->
+<div class="absolute inset-0 grid grid-cols-6 grid-rows-6 border border-surface-variant -z-10 opacity-50">
+<div class="border-b border-r border-surface-variant"></div><div class="border-b border-r border-surface-variant"></div><div class="border-b border-r border-surface-variant"></div><div class="border-b border-r border-surface-variant"></div><div class="border-b border-r border-surface-variant"></div><div class="border-b border-surface-variant"></div>
+<div class="border-b border-r border-surface-variant"></div><div class="border-b border-r border-surface-variant"></div><div class="border-b border-r border-surface-variant"></div><div class="border-b border-r border-surface-variant"></div><div class="border-b border-r border-surface-variant"></div><div class="border-b border-surface-variant"></div>
+<div class="border-b border-r border-surface-variant"></div><div class="border-b border-r border-surface-variant"></div><div class="border-b border-r border-surface-variant"></div><div class="border-b border-r border-surface-variant"></div><div class="border-b border-r border-surface-variant"></div><div class="border-b border-surface-variant"></div>
+</div>
+<div class="relative w-full aspect-video border-2 border-primary bg-background shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden flex items-center justify-center cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-luminosity" data-alt="A highly detailed, starkly lit macro photograph of a transparent cosmetic gel smeared across a pristine white glass slide. The lighting is cold and clinical, creating sharp black and white contrasts with harsh shadows. The aesthetic is purely scientific minimalism, resembling evidence under high-powered laboratory scrutiny." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBndbnLzEmFVt0cm2fvPBCS7m74NllEuKENHJeFcWE3P9rrIDeJueOUr1E1w3XUkqVlqj3NMwD0CaI8NidAjzE88DweCeQ5Qg7-Q6R8GxmeAQ9a-QJCEGjA0LCfWq-LmQu8TcKrX8RWYyyuH75BkSlGEQwaHTCL_1vRbx57Nwn_XYoo7p8ymrpUHbHoskw6bGgXtW-YoxM5pQd0r461yVwcYTmBo1lex0RBuie7SwbGfXEhPDIfpqQ6znoXWd0teM1kwo2o5FiRxMw">
+<!-- Faux UI Overlay -->
+<div class="absolute inset-0 flex flex-col justify-between p-4 bg-primary/10">
+<div class="flex justify-between items-center w-full">
+<span class="font-label-mono text-label-mono bg-primary text-on-primary px-2 py-1">ANALYSIS_MODE_ACTIVE</span>
+<span class="material-symbols-outlined text-primary text-3xl animate-spin" data-icon="radar" style="animation-duration: 3s;">radar</span>
+</div>
+<div class="flex justify-center items-center">
+<div class="w-16 h-16 bg-primary text-on-primary flex items-center justify-center hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl" data-icon="play_arrow">play_arrow</span>
+</div>
+</div>
+<div class="w-full border-t border-primary/50 pt-2 flex justify-between">
+<span class="font-label-mono text-label-mono text-primary bg-surface/80 px-1">SCANNING...</span>
+<span class="font-label-mono text-label-mono text-primary bg-surface/80 px-1">T-MINUS 02:14</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Section (Bento Grid) -->
+<section class="mb-stack-lg" id="features">
+<div class="flex justify-between items-end border-b-2 border-primary pb-4 mb-8">
+<h2 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg uppercase tracking-tighter">THE BREAKDOWN PROTOCol</h2>
+<span class="font-label-mono text-label-mono hidden md:block">/// 05 CORE CAPABILITIES</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-base gap-y-8">
+<!-- Feature 1: Highlight Box -->
+<div class="bg-primary text-on-primary p-stack-md flex flex-col justify-between group hover:bg-inverse-surface transition-colors duration-300 md:col-span-7 -mt-4">
+<div class="flex justify-between items-start border-b border-on-surface-variant pb-4">
+<div class="font-label-mono text-label-mono text-on-primary/70">01 // VISUAL EXTRACTION</div>
+<span class="material-symbols-outlined text-3xl" data-icon="document_scanner">document_scanner</span>
+</div>
+<div class="mt-8">
+<h3 class="font-headline-md text-headline-md uppercase mb-2 group-hover:pl-2 transition-all duration-300">🔍 Instant Ingredient X-Ray</h3>
+<p class="font-body-md text-body-md text-on-primary/80 max-w-lg border-l border-on-primary/30 pl-4"></p><p data-pm-slice="1 1 []" class="">Snap a clear photo of the ingredient list. Get a full breakdown in seconds - no chemistry degree required.</p><p class=""></p>
+</div>
+</div><div class="hidden md:flex items-center justify-center col-span-1 -mx-4 z-10 pointer-events-none"><span class="material-symbols-outlined text-primary opacity-30">arrow_forward</span></div>
+<!-- Feature 2: Danger Ratings -->
+<div class="md:col-span-4 border border-primary p-stack-md flex flex-col bg-surface hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all duration-200">
+<div class="font-label-mono text-label-mono border-b border-surface-variant pb-2 mb-4">02 // CLASSIFICATION</div>
+<h3 class="font-headline-md text-headline-md uppercase mb-4">☠️ Real Danger Ratings</h3>
+<p class="font-body-md text-body-md text-secondary mb-6 flex-grow">
+                        Every ingredient sorted Low to Very Dangerous — based on actual science, not guesswork.
+                    </p>
+<!-- Status chips demo -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-xs font-label-mono border-b border-surface-variant pb-1">
+<span class="">AQUA</span> <span class="bg-primary text-on-primary px-2 py-0.5">SAFE</span>
+</div>
+<div class="flex justify-between items-center text-xs font-label-mono border-b border-surface-variant pb-1">
+<span class="">PARABEN</span> <span class="bg-surface-variant text-primary px-2 py-0.5">UNKNOWN</span>
+</div>
+<div class="flex justify-between items-center text-xs font-label-mono">
+<span class="">FORMALDEHYDE</span> <span class="border-2 border-primary text-primary font-bold px-1.5 py-0">HAZARDOUS</span>
+</div>
+</div>
+</div>
+<!-- Feature 3: Reaction Alerts -->
+<div class="border border-primary p-stack-md flex flex-col bg-surface hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 md:col-span-3">
+<div class="font-label-mono text-label-mono border-b border-surface-variant pb-2 mb-4 flex justify-between">
+<span class="">03 // SYNTHESIS</span>
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase mb-2">🚨 Hidden Reaction Alerts</h3>
+<p class="font-body-md text-body-md text-secondary">
+                        We catch when two "safe" ingredients combine to form something they never told you about.
+                    </p>
+<div class="mt-auto pt-4 flex items-center justify-center gap-2">
+<div class="w-8 h-8 border border-primary flex items-center justify-center font-label-mono text-xs bg-surface-variant">A</div>
+<span class="font-label-mono text-xl">+</span>
+<div class="w-8 h-8 border border-primary flex items-center justify-center font-label-mono text-xs bg-surface-variant">B</div>
+<span class="font-label-mono text-xl">=</span>
+<div class="w-8 h-8 border-2 border-primary flex items-center justify-center font-label-mono text-xs bg-primary text-on-primary animate-pulse">!</div>
+</div>
+</div><div class="hidden md:flex items-center justify-center col-span-1 -mx-4 z-10 pointer-events-none"><span class="material-symbols-outlined text-primary opacity-30">arrow_forward</span></div>
+<!-- Feature 4: Plain English -->
+<div class="border border-primary p-stack-md flex flex-col bg-surface hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 md:col-span-3">
+<div class="font-label-mono text-label-mono border-b border-surface-variant pb-2 mb-4">04 // TRANSLATION</div>
+<h3 class="font-headline-md text-headline-md uppercase mb-2">🧬 Plain English, Zero Jargon</h3>
+<p class="font-body-md text-body-md text-secondary mb-4">
+                        No "carcinogen." No "endocrine disruptor." Just what it actually does to your body, explained like a human.
+                    </p>
+<div class="mt-auto border-l-2 border-primary pl-3 bg-surface-container-low p-2">
+<span class="line-through text-secondary font-label-mono text-xs block mb-1">Causes severe dermal toxicity</span>
+<span class="font-body-md text-sm text-primary font-semibold">"Will make your skin break out in painful red rashes."</span>
+</div>
+</div><div class="hidden md:flex items-center justify-center col-span-1 -mx-4 z-10 pointer-events-none"><span class="material-symbols-outlined text-primary opacity-30">arrow_forward</span></div>
+<!-- Feature 5: Sourced Data -->
+<div class="md:col-span-4 border border-primary p-stack-md flex flex-col bg-surface relative overflow-hidden group hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all duration-200">
+<!-- Subtle background pattern -->
+<div class="absolute inset-0 opacity-5 bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,#000_10px,#000_11px)] pointer-events-none"></div>
+<div class="font-label-mono text-label-mono border-b border-surface-variant pb-2 mb-4 relative z-10">05 // VERIFICATION</div>
+<h3 class="font-headline-md text-headline-md uppercase mb-2 relative z-10">📊 Sourced, Not Scary for No Reason</h3>
+<p class="font-body-md text-body-md text-secondary relative z-10">
+                        Every claim backed by real studies and health authorities — we don't inflate, we don't downplay.
+                    </p>
+<div class="mt-auto pt-4 flex gap-2 relative z-10">
+<span class="px-2 py-1 border border-primary text-[10px] font-label-mono uppercase">PubMed Indexed</span>
+<span class="px-2 py-1 border border-primary text-[10px] font-label-mono uppercase">FDA Database</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-stack-lg border-t-2 border-primary mt-stack-lg flex flex-col items-center justify-center text-center bg-surface-container-low px-4">
+<h2 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg uppercase tracking-tighter mb-4 max-w-2xl">
+                Ready to See What You're Really Consuming?
+            </h2>
+<button class="bg-primary text-on-primary font-button-text text-button-text uppercase tracking-wider px-10 py-5 hover:bg-inverse-surface transition-colors duration-200 mt-6 shadow-[8px_8px_0px_0px_rgba(200,200,200,1)] hover:shadow-none hover:translate-x-2 hover:translate-y-2 border border-primary">
+                Bust Your First Label — Free
+            </button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-primary bg-primary dark:bg-on-background text-on-primary dark:text-background font-label-mono text-label-mono max-w-container-max mx-auto px-margin-desktop py-stack-lg flex flex-col md:flex-row justify-between items-center gap-stack-lg md:gap-0">
+<div class="font-display-lg text-headline-md text-on-primary text-center md:text-left">
+            © 2026 Buster.ai Clinical Clarity in Ingredient Analysis.
+        </div>
+<div class="flex flex-wrap justify-center gap-gutter">
+<a class="text-on-primary/70 hover:text-on-primary hover:opacity-80 transition-opacity" href="#">
+                Privacy Policy
+            </a>
+<a class="text-on-primary/70 hover:text-on-primary hover:opacity-80 transition-opacity" href="#">
+                Terms of Service
+            </a>
+<a class="text-on-primary/70 hover:text-on-primary hover:opacity-80 transition-opacity" href="#">
+                Contact
+            </a>
+</div>
+</footer>
+</body></html>
